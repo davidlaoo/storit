@@ -7,7 +7,7 @@ El documento sigue el formato (Dia)(Letra del mes) - (Resumen) con un cuerpo, do
 ### 11D y 12D - Preparaciones para el Sprint 1
 #### Tareas realizadas
 ##### Trabajo inicial para levantar el stack
-En el día de hoy se ha creado una rama `develop`. Bajo ella, se ha creado una carpeta `api` en el repositorio, y esta se ha inicializado con npm de tal forma que el código se ubique dentro junto a los archivos `package.json` que definen las librerias a utilizar inicialmente. **Esto hace que la tarjeta kanban `Tener el stack en pie` se ubique bajo `En progreso`**
+En el día de hoy se ha creado una rama `develop`. Bajo ella, se ha creado una carpeta `api` en el repositorio, y esta se ha inicializado con npm de tal forma que el código se ubique dentro junto a los archivos `package.json` que definen las librerias a utilizar inicialmente. **Esto hace que la tarjeta kanban `Tener el stack en pie` se ubique bajo `En progreso`**. Al final del día 12 de diciembre, se ha considerado terminada la tarjeta, y se ha movido a **`Hecho`**
 #### Problemas y soluciones
 ##### Arranque de la API
 Para el arranque de la API se ha decidido dejar dos script npm: `npm run dev` (entorno de desarrollo) y `npm start` (entorno de producción. Más tarde se usara para el despliegue con Docker). Los comandos realizan lo siguiente:
@@ -25,9 +25,12 @@ Se ha decidido realizar el despliegue, tal y como indicaba el documento, con un 
 Haciendo que la API se construya partiendo de un Dockerfile basado de `node:lts` conseguimos:
 - Que el despliegue sea solo descargar la imagen y lanzarla: evitamos las esperas que suponen el descargar dependencias
 - Que todo esté unificado: quien despliega solo necesita la imagen y unas variables de entorno de referencia. Si ocurre algo con la API, se vuelve a generar una imagen para realizar correciones (bugfixes, vulnerabilidades, actualizaciones de características...)
+
 #### Cambios
 No han habido cambios sobre lo establecido en la documentación anterior.
 #### Proximos pasos
-En los siguientes días se va a intentar:
-- Dejar el despliegue de la API mediante imagen generada con Dockerfile funcional para que cuando el Sprint 1 se termine exista una imagen lista y funcional de toda la API. También se proporcionará un `compose.yaml` a propósito de plantilla para demostrar un despliegue entero del backend (API y SGBD)
-- Dejar la API lista para poder comenzar la implementación de las Historias de Usuario de Backend definidas
+En los siguientes días se va a intentar comenzar la implementación de las historias de usuario. En orden cronológico:
+- Autenticacion: definición de modelos Sequelize basados en el esquema SQL para `user`, `role` y su relación. Endpoints de registro y inicio de sesión. (HU-05, HU-06)
+- Implementación mínima inicial del Frontend para implementar la capacidad de cierre de sesión (HU-07)
+- Preparación: definición del resto de modelos (`item`, tablas EAV, `cliente`, etc.) y sus relaciones, respetando el esquema SQL (Sin HU definido pero necesario para el CRUD)
+- Implementación del endpoint de creación (C de CRUD) cumpliendo lo establecido en el documento (HU-01)
