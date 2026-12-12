@@ -1,0 +1,33 @@
+# Diario de desarrollo
+Este documento incluye un trazado del desarrollo realizado a diario
+
+## Formato del documento
+El documento sigue el formato (Dia)(Letra del mes) - (Resumen) con un cuerpo, donde día es el número de dia de realización, letra del mes es la inicial del mes y el resumen es una descripción breve del cuerpo de la entrada. Donde no se precisa la hora se ha realizado a lo largo del día.
+
+### 11D y 12D - Preparaciones para el Sprint 1
+#### Tareas realizadas
+##### Trabajo inicial para levantar el stack
+En el día de hoy se ha creado una rama `develop`. Bajo ella, se ha creado una carpeta `api` en el repositorio, y esta se ha inicializado con npm de tal forma que el código se ubique dentro junto a los archivos `package.json` que definen las librerias a utilizar inicialmente. **Esto hace que la tarjeta kanban `Tener el stack en pie` se ubique bajo `En progreso`**
+#### Problemas y soluciones
+##### Arranque de la API
+Para el arranque de la API se ha decidido dejar dos script npm: `npm run dev` (entorno de desarrollo) y `npm start` (entorno de producción. Más tarde se usara para el despliegue con Docker). Los comandos realizan lo siguiente:
+- `npm run dev`: Utiliza la librería npm `nodemon` para iniciar una instancia de Node con refresco automático. Permite que en un entorno de desarrollo, al realizar cambios bajo el código, se tire y vuelva a iniciar por si solo. Arranca `index.js`
+- `npm start`: Utiliza directamente `node` para arrancar `index.js`
+##### Logging
+Uno de los principales problemas que ha surgido ha sido como realizar el registro (log) de las distintas partes (por ahora la base de datos MariaDB y el backend Node.JS con Express ). Se ha decidido unificar la forma en la que se registra la información con un archivo personalizado `logger.js` (con los rigenes establecidos con `status.js`). Este esta diseñado para aceptar un mensaje, de donde viene, y este saca una linea informativa estructurada de forma que la pueda leer con claridad tanto un humano como una herramienta de logs automatizada. Tiene el formato `[ORIGEN] {"message": "Cuerpo del mensaje"}`
+##### Conexión con MariaDB
+Se ha utilizado la librería `sequelize` para conectar con MariaDB. Esta tiene sus logs conectados a `logger` y al igual que la API Express utiliza las variables de entorno bajo `.env`, utilizando el esquema visible en `.env.example`
+##### Definición del despliegue Docker
+Se ha decidido realizar el despliegue, tal y como indicaba el documento, con un fichero Docker Compose (`compose.yaml`) que levanta la API y el SGBD MariaDB. Además, se va a realizar el despliegue de la API utilizando un `Dockerfile`, de forma que la API tenga su propia imagen de Docker basada en `node:lts`, en vez de utilizar la imagen base, para que:
+- El despliegue no suponga desplegar `node:lts`, descargar todas las dependencias, cargar los archivos con bind mounts/volumenes directamente, etc.
+- Tengamos todo unificado, de forma que, si alguien quiere levantar nuestra API, solo tenga que levantar la imagen - no un montón de componentes con posibilidad de fallo (y si falta un .env.example? Y si quieres corregir el código sin volver a mandar una carpeta de archivos de código fuente entera?)
+
+Haciendo que la API se construya partiendo de un Dockerfile basado de `node:lts` conseguimos:
+- Que el despliegue sea solo descargar la imagen y lanzarla: evitamos las esperas que suponen el descargar dependencias
+- Que todo esté unificado: quien despliega solo necesita la imagen y unas variables de entorno de referencia. Si ocurre algo con la API, se vuelve a generar una imagen para realizar correciones (bugfixes, vulnerabilidades, actualizaciones de características...)
+#### Cambios
+No han habido cambios sobre lo establecido en la documentación anterior.
+#### Proximos pasos
+En los siguientes días se va a intentar:
+- Dejar el despliegue de la API mediante imagen generada con Dockerfile funcional para que cuando el Sprint 1 se termine exista una imagen lista y funcional de toda la API. También se proporcionará un `compose.yaml` a propósito de plantilla para demostrar un despliegue entero del backend (API y SGBD)
+- Dejar la API lista para poder comenzar la implementación de las Historias de Usuario de Backend definidas
