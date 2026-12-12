@@ -2,7 +2,7 @@
 Gestor de inventario centralizado para una empresa (proyecto de final de grado)
 
 ## Despliegue con Docker
-El repositorio contiene archivos de la familia `Dockerfile` para construir la imagen a gusto propio en un entorno local. Más adelante se publicará la imagen en Docker Hub. Por ahora, se puede construir bajo `api/` con el siguiente comando:
+El repositorio contiene archivos de la familia `Dockerfile` para construir la imagen a gusto propio en un entorno local. Más adelante se publicará la imagen en Docker Hub. Por ahora, se puede construir bajo con el siguiente comando:
 ```bash
 docker build -t storit-api:v0.1.0 .
 ```
@@ -11,7 +11,7 @@ docker build -t storit-api:v0.1.0 .
 La API de Storit se proporciona como una imagen Docker lista para desplegar, junto a un archivo `.env.example` de ejemplo para `.env` que proporciona las variables necesarias (contraseña BBDD) y opcionales (configuración de conexión a BBDD, CORS, ...) **NOTA: La referencia de variables de entorno se ubica bajo `.env.example`**
 
 ### Ejecutar el Backend y BBDD
-Para lanzar el Backend `api/` de storit junto a su BBDD de tipo MariaDB necesaria, se proporciona la plantilla `api/compose.yaml`. La plantilla, de por si, proporciona una forma fácil de lanzar rapidamente el Backend de storit junto a MariaDB con Docker Compose sin necesidad de realizar nada más. **AVISO: Para despliegues reales, fuera de pruebas, se recomienda altamente cambiar la contraseña bajo el fichero `.env` (`DB_PASSWORD`)**
+Para lanzar el Backend de storit junto a su BBDD de tipo MariaDB necesaria, se proporciona la plantilla `compose.yaml`. La plantilla, de por si, proporciona una forma fácil de lanzar rapidamente el Backend de storit junto a MariaDB con Docker Compose sin necesidad de realizar nada más. **AVISO: Para despliegues reales, fuera de pruebas, se recomienda altamente cambiar la contraseña bajo el fichero `.env` (`DB_PASSWORD`)**
 
 Un ejemplo de despliegue basado en la plantilla, desde cero, sin imagen desde Docker Hub sería:
 ```bash
@@ -19,7 +19,7 @@ Un ejemplo de despliegue basado en la plantilla, desde cero, sin imagen desde Do
 git clone https://github.com/davidlaoo/storit.git
 
 # Vamos al directorio del Dockerfile
-cd storit/api
+cd storit
 
 # Construimos la imagen
 docker build -t storit-api:v0.1.0 .
