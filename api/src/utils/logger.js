@@ -19,5 +19,5 @@ export function logger(message, codigo = Status.SERVER) {
             break;
     }
 
-    console.log(`${tipo} `, { "message": message });
+    console.log(`${tipo}`, JSON.stringify({"message": message}));
 }

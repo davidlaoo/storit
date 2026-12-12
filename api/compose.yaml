@@ -1,0 +1,48 @@
+services:
+  mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-storit}
+      MARIADB_USER: ${DB_USER:-administrador}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Establece una passwd para BD}
+      MARIADB_RANDOM_ROOT_PASSWORD: ${MARIADB_RANDOM_ROOT_PASSWORD:-1}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - datos-storit:/var/lib/mysql
+    networks:
+      - storit
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
+  api:
+    image: storit-api:v0.1.0
+    environment:
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      DB_HOST: ${DB_HOST:-mariadb}
+      DB_PASSWORD: ${DB_PASSWORD:?Establece una passwd para la API}
+    ports:
+      - "${PORT:-3000}"
+    networks:
+      - storit
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthcheck').then(() => process.exit(0)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    
+
+volumes:
+  datos-storit:
+
+networks:
+  storit:
