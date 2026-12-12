@@ -1,8 +1,8 @@
 import 'dotenv/config';
-import app from './src/app.js';
+import { app } from './src/app.js';
 import { logger } from './src/utils/logger.js';
 import { sequelize } from './src/db_config.js';
-import Status from './src/utils/status.js';
+import { Status } from './src/utils/status.js';
 const port = process.env.PORT || 3000
 
 async function programa() {
