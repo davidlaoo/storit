@@ -47,7 +47,7 @@ ng build # Para construir el exportado web estático
 ```
 
 ## Aplicación móvil
-También se proporciona la posibilidad de realizar un exportado móvil. Por simplicidad, solo se documenta el exportado a la plataforma móvil Android (`.apk`), dado que es la única a la cual se le proporciona soporte por ahora. También se simplifica la documentación solo indicando las instrucciones para los S.O. **Windows** y **Linux**. Los sistemas **macOS** también tienen soporte, pero no se ha documentado.
+También se proporciona la posibilidad de realizar un exportado móvil. Por simplicidad, solo se documenta el exportado a la plataforma móvil Android (`.apk`), dado que es la única a la cual se le proporciona soporte comprobado por ahora. También se simplifica la documentación solo indicando las instrucciones para los S.O. **Windows** y **Linux**. Los sistemas **macOS** también tienen soporte, pero no se ha documentado.
 
 **AVISO:** Por razones de simplificación se indican las instrucciones de exportado en modo **debug**. Esto se debe a que el exportado es mucho más facil de documentar: un exportado de producción requiere de pasos adicionales para la firma del **.apk** y comandos diferentes.
 
