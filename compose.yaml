@@ -27,7 +27,7 @@ services:
       DB_HOST: ${DB_HOST:-mariadb}
       DB_PASSWORD: ${DB_PASSWORD:?Establece una passwd para la API}
     ports:
-      - "${PORT:-3000}"
+      - "${PORT:-3000}:3000"
     networks:
       - storit
     healthcheck:

@@ -1,7 +1,7 @@
 import chalk from 'chalk';
 import { Status } from './status.js';
 
-export function logger(message, codigo = Status.SERVER) {
+export function logger(message, codigo = Status.SERVER, extra) {
     let tipo;
 
     switch (codigo) {
@@ -14,10 +14,10 @@ export function logger(message, codigo = Status.SERVER) {
         case Status.DATABASE:
             tipo = chalk.cyan('[DATABASE]');
             break;
-        case Status.ERROR:
-            tipo = chalk.red('[ERROR]');
-            break;
     }
 
-    console.log(`${tipo}`, JSON.stringify({"message": message}));
+    if (extra)
+        console.log(`${tipo}`, JSON.stringify({"message": message, extra: extra}));
+    else
+        console.log(`${tipo}`, JSON.stringify({"message": message}));
 }
