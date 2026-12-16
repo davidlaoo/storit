@@ -34,3 +34,19 @@ En los siguientes días se va a intentar comenzar la implementación de las hist
 - Implementación mínima inicial del Frontend para implementar la capacidad de cierre de sesión (HU-07)
 - Preparación: definición del resto de modelos (`item`, tablas EAV, `cliente`, etc.) y sus relaciones, respetando el esquema SQL (Sin HU definido pero necesario para el CRUD)
 - Implementación del endpoint de creación (C de CRUD) cumpliendo lo establecido en el documento (HU-01)
+
+### 16D - Mas preámbulo para el Sprint 1
+#### Tareas realizadas
+##### Funcionalidad de JWT y su variable de entorno añadida
+Se ha añadido una nueva utilidad para JWT (`src/utils/jwt.js`) para manejar los JSON Web Tokens. Consiste de dos funciones: una para generar y otra para validar. Se ha creado así para unificar el uso de la variable de entorno del Backend `JWT_SECRET` que acuerda el secreto entre el Frontend Angular y Backend Express JS. Se ha utilizado la libreria `jsonwebtoken` instalada anteriormente
+##### Middleware para rutas inexistentes
+Se ha creado un middleware Express para capturar las rutas no encontradas. Su funcion es lanzar un error que captura en manejador de errores para que por un lado salga con `logger` por consola y por otro lado devuelva a quien ha realizado la petición un mensaje adecuado con su código HTTP establecido
+##### Actualización Dockerfile
+Se ha actualizado el Dockerfile para utilizar la variante de la imagen **node** `node:lts-slim` en vez de la anterior `node:lts`. Esto se ha hecho porque, por ahora, no han ocurrido errores causados por utilizar imagenes ligeras, y esto ha ahorrado más o menos **1GB**
+#### Problemas y soluciones
+##### ¿Cómo se aplica JWT al proyecto?
+Para aplicar `jsonwebtoken` ha surgido el siguiente problema: la librería solo expone dos funciones. Una para generar, y otra para verificar. Ambas, de forma isolada, aceptan el secreto JWT. Como se ha observado que puede causar problemas de escalabilidad en un futuro, se ha creado `src/utils/jwt.js` para centralizar el uso de `jsonwebtoken`, utilizando este archivo la variable de entorno `JWT_SECRET`.
+#### Cambios
+No han habido cambios sobre lo establecido en la documentación anterior.
+#### Proximos pasos
+Los próximos pasos no han cambiado desde `11D y 12D - Preparaciones para el Sprint 1`
