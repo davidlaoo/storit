@@ -1,5 +1,5 @@
 # construccion
-FROM node:lts
+FROM node:lts-slim
 WORKDIR /api
 COPY package.json .
 COPY package-lock.json .

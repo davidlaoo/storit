@@ -26,6 +26,7 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-*}
       DB_HOST: ${DB_HOST:-mariadb}
       DB_PASSWORD: ${DB_PASSWORD:?Establece una passwd para la API}
+      JWT_SECRET: ${JWT_SECRET:?Necesitas establecer un secreto JWT}
     ports:
       - "${PORT:-3000}:3000"
     networks:

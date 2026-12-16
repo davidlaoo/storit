@@ -8,6 +8,7 @@ const router = express.Router();
 
 // Middlewares
 app.use(requestLogger)
+app.use(express.json())
 app.use(cors({
   origin: process.env.CORS_ORIGIN || '*',
   optionsSuccessStatus: 200
@@ -20,6 +21,12 @@ app.get('/healthcheck', (req, res, next) => {
 
 /// RUTAS ///
 // No hay nada por ahora
+
+// Ruta no encontrada
+app.use((req, res, next) => {
+  const error = new APIError(`La ruta ${req.originalUrl} no existe`, 404);
+  next(error);
+});
 
 // Si nada ha coincidido, tenemos un error que manejar
 app.use(errorHandler);
